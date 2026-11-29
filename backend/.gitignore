@@ -1,0 +1,14 @@
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Local databases
+app.db
+*.db
+*.sqlite
+*.sqlite3
