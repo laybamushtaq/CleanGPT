@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Droplets, Eye, EyeOff, Loader2 } from "lucide-react";
 import axios from "axios";
+const API_BASE_URL = "https://cleangpt-backend.onrender.com";
 
 export default function AuthPage({ onAuthSuccess }) {
   const [mode, setMode] = useState("login");
@@ -19,8 +20,8 @@ export default function AuthPage({ onAuthSuccess }) {
     setIsLoading(true);
 
     try {
-      const endpoint = mode === "login" ? "/auth/login" : "/auth/register";
-      const res = await axios.post(endpoint, { userName, password });
+    const endpoint = mode === "login" ? "/auth/login" : "/auth/register";
+    const res = await axios.post(`${API_BASE_URL}${endpoint}`, { userName, password });
       const { token } = res.data;
 
       const payload = JSON.parse(atob(token.split(".")[1]));
