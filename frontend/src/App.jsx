@@ -3,7 +3,7 @@ import ChatWindow from "./components/ChatWindow.jsx";
 import InputArea from "./components/InputArea.jsx";
 import Sidebar from "./components/Sidebar.jsx";
 import AuthPage from "./AuthPage.jsx";
-import "./auth.css";
+import "./Auth.css";
 import {
   fetchChats,
   createChat,
