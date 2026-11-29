@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const api = axios.create({ baseURL: '/' });
+const API_BASE_URL = 'https://cleangpt-backend.onrender.com';
+
+const api = axios.create({ baseURL: API_BASE_URL });
 
 // Attach JWT token to every request
 api.interceptors.request.use((config) => {
@@ -44,7 +46,7 @@ export async function deleteChat(chatId) {
  */
 export async function streamMessage(chatId, content, { onChunk, onDone, onUserMessage, onClassified } = {}) {
     const token = localStorage.getItem('token');
-    const response = await fetch(`/api/chats/${chatId}/messages/stream`, {
+    const response = await fetch(`${API_BASE_URL}/api/chats/${chatId}/messages/stream`, {        
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
